@@ -1,0 +1,6 @@
+/* Ink & Eclipse: a dark gallery wall, one gilt canvas, nothing else. */
+html, body { margin: 0; padding: 0; background: #050909; }
+body { min-height: 100vh; display: grid; place-items: center; font-family: Georgia, 'Times New Roman', serif; }
+#stage { width: min(1024px, 100vw); }
+#game { display: block; width: 100%; height: auto; background: #0a1111; cursor: crosshair; }
+#help { color: #8d8266; font-size: 13px; text-align: center; margin: 8px 0 14px; letter-spacing: .02em; }

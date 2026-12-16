@@ -1,0 +1,98 @@
+// Paint one chart panel: the same terrace, with the tampered copy's slips
+// applied when `mutations` (objectId -> kind) is given. Scraped slips are
+// simply absent from the map, which is exactly what the Eraser does to them.
+import { paintSky } from './sky.js';
+import { paintStars } from './stars.js';
+import { paintConstellation } from './constellation.js';
+import { paintMoon } from './moon.js';
+import { paintComet } from './comet.js';
+import { paintHills } from './hills.js';
+import { paintBuildings } from './buildings.js';
+import { paintWindows } from './windows.js';
+import { paintTerrace } from './terrace.js';
+import { paintDome } from './props/dome.js';
+import { paintTelescope } from './props/telescope.js';
+import { paintWeathervane } from './props/weathervane.js';
+import { paintTowerClock } from './props/towerClock.js';
+import { paintOwl } from './props/owl.js';
+import { paintChimney } from './props/chimney.js';
+import { paintSmoke } from './props/smoke.js';
+import { paintFlag } from './props/flag.js';
+import { paintSign } from './props/sign.js';
+import { paintDoor } from './props/door.js';
+import { paintLantern, paintLanternRings } from './props/lantern.js';
+import { paintChartTable } from './props/chartTable.js';
+import { paintCandle } from './props/candle.js';
+import { paintStarJars } from './props/starJars.js';
+import { paintAstrolabe } from './props/astrolabe.js';
+import { paintCat } from './props/cat.js';
+import { paintPlant } from './props/plant.js';
+import { paintRailing } from './props/railing.js';
+import { paintShelfBooks } from './props/shelfBooks.js';
+import { paintRoofTiles } from './props/roofTiles.js';
+import { paintBell } from './props/bell.js';
+import { paintOrrery } from './props/orrery.js';
+import { paintVignette } from './vignette.js';
+import { paintBunting } from './props/bunting.js';
+import { paintGlobe } from './props/globe.js';
+import { paintScrolls } from './props/scrolls.js';
+import { paintWindowBoxes } from './props/windowBoxes.js';
+import { paintSteps } from './props/steps.js';
+import { paintShootingStar } from './props/shootingStar.js';
+import { paintInkwell } from './props/inkwell.js';
+import { paintBooksStack } from './props/booksStack.js';
+
+export function paintScene(ctx, chart, mutations = {}) {
+  const wing = chart.wing;
+  const m = (id) => mutations[id] || null;
+  ctx.save();
+  ctx.beginPath(); ctx.rect(0, 0, 444, 443); ctx.clip();
+  paintSky(ctx, wing);
+  paintStars(ctx, chart.seed);
+  paintConstellation(ctx, m('constellation'));
+  paintMoon(ctx, m('moon'), wing.sky[0]);
+  paintComet(ctx, m('comet'));
+  paintShootingStar(ctx, chart.seed);
+  paintHills(ctx, wing, chart.seed);
+  paintSmoke(ctx, m('smoke'));
+  paintBuildings(ctx, wing);
+  paintRoofTiles(ctx, wing, m('roofTiles'));
+  paintWindows(ctx, chart.seed, m('litWindow'));
+  paintDome(ctx, wing, m('domeSlit'), m('domeWindow'));
+  paintTelescope(ctx, wing, m('telescope'));
+  paintWeathervane(ctx, wing, m('weathervane'));
+  paintTowerClock(ctx, wing, m('towerClock'));
+  paintOwl(ctx, m('owl'));
+  paintChimney(ctx, wing, m('chimneyPots'));
+  paintFlag(ctx, m('flag'));
+  paintBell(ctx, wing, m('bell'));
+  paintSign(ctx, wing, m('bannerSign'));
+  paintShelfBooks(ctx, m('shelfBooks'));
+  paintOrrery(ctx, m('orrery'));
+  paintDoor(ctx, wing, m('door'));
+  paintTerrace(ctx, wing);
+  paintRailing(ctx, wing, m('railingFinial'));
+  paintLantern(ctx, 44, 330, m('lanternRings'), wing);
+  paintLanternRings(ctx, m('lanternRings'));
+  paintLantern(ctx, 414, 330, m('lanternRight'), wing);
+  paintPlant(ctx, m('plant'));
+  paintChartTable(ctx, m('chartTable'));
+  paintCandle(ctx, m('candle'));
+  paintStarJars(ctx, m('starJar'));
+  paintAstrolabe(ctx, wing, m('astrolabe'));
+  paintBunting(ctx);
+  paintWindowBoxes(ctx);
+  paintSteps(ctx, wing);
+  paintScrolls(ctx);
+  paintGlobe(ctx);
+  paintInkwell(ctx);
+  paintBooksStack(ctx);
+  paintCat(ctx, m('cat'));
+  paintVignette(ctx);
+  ctx.restore();
+}
+export function mutationsOf(chart) {
+  const out = {};
+  for (const d of chart.diffs) if (d.state !== 'scraped') out[d.objectId] = d.kind;
+  return out;
+}
